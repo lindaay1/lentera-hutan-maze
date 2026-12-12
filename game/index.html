@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lentera Hutan — Lantern Forest Maze</title>
+<meta name="description" content="A first-person lantern maze: find the brass key, gather gold-leaf coins, dodge the forest guard and escape through the glowing gate before your oil runs out.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage" aria-label="Lentera Hutan game stage">
+    <canvas id="view" width="960" height="540"></canvas>
+
+    <div id="hud" aria-live="off">
+      <div class="hud-left">
+        <span class="pill" id="hud-level">Level 1</span>
+        <span class="pill" id="hud-score">Score 0</span>
+        <span class="pill" id="hud-time">Time 0:00</span>
+      </div>
+      <div class="hud-right">
+        <span class="pill" id="hud-coins" title="Gold-leaf coins">Coins 0/8</span>
+        <span class="pill dim" id="hud-key" title="Brass key">Key —</span>
+      </div>
+      <div id="oil-wrap" title="Lantern oil">
+        <span id="oil-label">Oil</span>
+        <div id="oil-track"><div id="oil-fill"></div></div>
+      </div>
+      <canvas id="minimap" width="168" height="168" aria-label="Map that fills in as you explore"></canvas>
+      <div id="map-caption">Map fills as you explore</div>
+      <div id="objective">Find the brass key</div>
+      <div id="toast" hidden></div>
+      <div id="controls-hint">WASD / arrows move &nbsp;·&nbsp; mouse drag look &nbsp;·&nbsp; Shift run &nbsp;·&nbsp; P pause</div>
+    </div>
+
+    <div id="overlay">
+      <div class="panel" id="panel-menu">
+        <p class="kicker">A lantern maze in the night forest</p>
+        <h1>Lentera Hutan</h1>
+        <p class="subtitle">Lantern Forest — Mossy Stone Maze</p>
+        <p class="how">
+          Find the <strong class="gold">brass key</strong>, gather <strong class="gold">gold-leaf coins</strong>
+          for score and lantern oil, and slip past the <strong class="red">forest guard</strong>
+          to the <strong class="teal">glowing gate</strong> before your light dies.
+          The map only fills where you have walked.
+        </p>
+        <p class="keys">WASD / arrows — move &nbsp;·&nbsp; mouse — look &nbsp;·&nbsp; Shift — run</p>
+        <button class="big" id="btn-start" type="button">Light the lantern — Start</button>
+      </div>
+
+      <div class="panel" id="panel-end" hidden>
+        <p class="kicker" id="end-kicker">The gate opens</p>
+        <h1 id="end-title">You escaped!</h1>
+        <p class="how" id="end-text">The forest lets you go — this time.</p>
+        <p class="stats" id="end-stats">Score 0 · Time 0:00</p>
+        <button class="big" id="btn-next" type="button">Next level</button>
+        <button class="ghost" id="btn-retry" type="button">Play again</button>
+      </div>
+
+      <div class="panel" id="panel-pause" hidden>
+        <p class="kicker">Paused</p>
+        <h1>Lantern held still</h1>
+        <p class="how">Your oil is not burning while you rest.</p>
+        <button class="big" id="btn-resume" type="button">Resume</button>
+        <button class="ghost" id="btn-restart-pause" type="button">Restart level</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel" aria-label="Touch controls">
+    <div id="stick-zone">
+      <div id="stick-base"><div id="stick-knob"></div></div>
+      <span class="ctl-label">Move</span>
+    </div>
+    <div id="panel-mid">
+      <p id="panel-title">Lentera Hutan</p>
+      <p id="panel-goal">Find the brass key, then escape through the glowing gate.</p>
+      <div class="btn-row">
+        <button id="btn-sound" type="button" title="Sound on or off">Sound on</button>
+        <button id="btn-restart" type="button" title="Restart level">Restart</button>
+        <button id="btn-pause" type="button" title="Pause">Pause</button>
+      </div>
+    </div>
+    <div id="panel-right">
+      <button id="btn-turn" type="button" title="Turn around">Turn<br>around</button>
+      <button id="btn-run" type="button" title="Hold to run">Hold<br>RUN</button>
+    </div>
+  </section>
+  <pre id="selftest" hidden></pre>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
