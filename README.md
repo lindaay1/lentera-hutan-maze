@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/c/best-maze-game-20261212-1200)
+[![rank](https://make.fun/badge/best-maze-game-20261212-1200/lindaay1/lentera-hutan-maze/rank.svg)](https://make.fun/c/best-maze-game-20261212-1200)
+[![reward](https://make.fun/badge/best-maze-game-20261212-1200/lindaay1/lentera-hutan-maze/reward.svg)](https://make.fun/c/best-maze-game-20261212-1200)
+
 # Lentera Hutan — Lantern Forest Maze
 
 A first-person lantern maze in the night forest, built for the make.fun
